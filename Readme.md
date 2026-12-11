@@ -10,6 +10,15 @@ A PyTorch experiment on 10-class satellite image classification. It compares a 2
 | Pretrained ViT-B/16 with frozen backbone and linear head | 94.89% | — | — |
 | Pretrained ViT-B/16 with full fine-tuning | **98.44%** | **98.37%** | **0.0512** |
 
+### Prediction comparison
+
+![Six EuroSAT test images with ground-truth labels and predictions from the scratch and fine-tuned ViTs](assets/eurosat_prediction_comparison.png)
+
+Selected held-out examples show where both models agree, where fine-tuning
+corrects a scratch-model error, and where the fine-tuned model still struggles.
+On all 2,700 test images, the scratch ViT reached **90.89% accuracy** and the
+fine-tuned ViT-B/16 reached **98.37%**.
+
 Full fine-tuning improved validation accuracy by **3.55 percentage points** over the frozen probe. It beat the scratch model by **7.48 percentage points** on the same 2,700 test images, equivalent to 202 additional correct predictions. The scratch and pretrained setups differ in architecture, input resolution, initialization, and training schedule. The frozen-to-fine-tuned comparison measures the gain from the additional fine-tuning stage on the same backbone.
 
 ## Dataset and evaluation
